@@ -265,11 +265,12 @@
 
   /* ── Slightly translucent cream panels: maroon text, background faintly visible ── */
   .panel{
-    background:rgba(251,242,232,.8);
-    backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+    background:rgba(251,242,232,.55);
+    backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
     border-color:rgba(217,190,138,.7);
   }
-  .unit{background:rgba(255,255,255,.4)}
+  .panel{--ink-soft:#6E2432}
+  .unit{background:rgba(255,255,255,.3)}
 
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
