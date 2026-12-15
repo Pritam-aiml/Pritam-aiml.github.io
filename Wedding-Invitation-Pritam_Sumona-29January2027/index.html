@@ -265,11 +265,12 @@
 
   /* ── Slightly translucent cream panels: maroon text, background faintly visible ── */
   .panel{
-    background:rgba(251,242,232,.55);
+    background:rgba(251,242,232,.30);
     backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
     border-color:rgba(217,190,138,.7);
   }
-  .panel{--ink-soft:#6E2432}
+  .panel{--ink-soft:#6E2432;text-shadow:0 0 10px rgba(251,242,232,.7),0 0 2px rgba(251,242,232,.6)}
+  .btn,.qr a{text-shadow:none}
   .unit{background:rgba(255,255,255,.3)}
 
   @media (prefers-reduced-motion:reduce){
