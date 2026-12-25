@@ -352,6 +352,18 @@
   .person button.copy{background:transparent;color:var(--cream);border-color:rgba(251,242,232,.7)}
   .person button .bn{font-size:1.15em;text-transform:none;letter-spacing:.01em;margin-top:.2em}
 
+  /* ── Calendar ── */
+  .month{font-family:var(--font-script);font-size:clamp(2.4rem,9vw,3.4rem);line-height:1.15;margin:.2em 0 .1em}
+  .month .bn{font-family:var(--font-bn);font-size:.36em;margin-top:.2em;color:var(--ink-soft)}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,1.2vw,8px);max-width:420px;margin:1.3em auto 0}
+  .dow{font-family:var(--font-label);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#F5D48A;padding-bottom:.5em;border-bottom:1px solid rgba(227,189,121,.4);margin-bottom:.3em}
+  .day{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(1rem,3.8vw,1.2rem);font-variant-numeric:tabular-nums;position:relative}
+  .day.mark{color:#3A0E18;text-shadow:none;font-weight:600}
+  .day.mark b{font-weight:600;position:relative;z-index:1;font-size:1.12em}
+  .day.mark::before{content:"";position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE8B0,#E3BD79 60%,#B08642);box-shadow:0 0 18px rgba(227,189,121,.7)}
+  .day.mark::after{content:"";position:absolute;inset:-4%;border-radius:50%;border:2px solid #F5D48A;animation:ping 2.2s ease-out infinite}
+  @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     .rise,.names .ch,.panel{opacity:1;transform:none}
@@ -427,6 +439,13 @@
       <div class="unit"><b id="s">—</b><span>Seconds<span class="bn">সেকেন্ড</span></span></div>
     </div>
     <p class="note" id="countNote">Until Friday, 29<sup>th</sup> January 2027.<span class="bn">শুক্রবার, ২৯ জানুয়ারি ২০২৭ পর্যন্ত।</span></p>
+  </section>
+
+  <section class="panel calendar" data-reveal>
+    <p class="label">Save the date<span class="bn">দিনটি মনে রাখুন</span></p>
+    <h2 class="month">January 2027<span class="bn">জানুয়ারি ২০২৭</span></h2>
+    <div class="cal" role="img" aria-label="Calendar for January 2027 with Friday 29 January marked"><span class="dow">Sun</span><span class="dow">Mon</span><span class="dow">Tue</span><span class="dow">Wed</span><span class="dow">Thu</span><span class="dow">Fri</span><span class="dow">Sat</span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day">1</span><span class="day">2</span><span class="day">3</span><span class="day">4</span><span class="day">5</span><span class="day">6</span><span class="day">7</span><span class="day">8</span><span class="day">9</span><span class="day">10</span><span class="day">11</span><span class="day">12</span><span class="day">13</span><span class="day">14</span><span class="day">15</span><span class="day">16</span><span class="day">17</span><span class="day">18</span><span class="day">19</span><span class="day">20</span><span class="day">21</span><span class="day">22</span><span class="day">23</span><span class="day">24</span><span class="day">25</span><span class="day">26</span><span class="day">27</span><span class="day">28</span><span class="day mark" aria-label="29 January 2027, the wedding day"><b>29</b></span><span class="day">30</span><span class="day">31</span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span><span class="day blank"></span></div>
+    <p class="note">Friday, 29 January · Wedding Day<span class="bn">শুক্রবার, ২৯ জানুয়ারি · শুভ বিবাহ</span></p>
   </section>
 
   <section class="panel venue" data-reveal>
