@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-y8R4osME8sS7RiMqSY2VjfrvPL1RqgRLgj+aRs/saCg='; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-YCJjbwthfhUPormE/xtkWxYxvgRBzV0OiYPale/cni0='; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 
@@ -286,28 +286,6 @@
   .qr figcaption{color:var(--ink-soft)}
   .unit{background:rgba(255,255,255,.04);border-color:rgba(227,189,121,.5)}
 
-  /* ── Photo shown right after the gate opens ── */
-  .photo-intro{
-    position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
-    background:rgba(30,6,12,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    opacity:0;transition:opacity .9s ease;cursor:pointer;padding:20px;
-  }
-  .photo-intro.on{opacity:1}
-  .photo-intro.off{opacity:0;pointer-events:none}
-  .pframe{
-    margin:0;padding:10px;background:#FBF2E8;position:relative;
-    box-shadow:0 30px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(227,189,121,.7),0 0 60px rgba(227,189,121,.25);
-    transform:scale(.8) rotate(-7deg);opacity:0;
-    transition:transform 1.4s cubic-bezier(.2,.9,.25,1),opacity 1s ease;
-  }
-  .photo-intro.on .pframe{transform:scale(1) rotate(-1.2deg);opacity:1}
-  .pframe::after{content:"";position:absolute;inset:4px;border:1px solid rgba(176,134,66,.7);pointer-events:none}
-  .pframe img{display:block;max-width:min(86vw,520px);max-height:74svh;width:auto;height:auto;animation:kbp 9s ease-out forwards}
-  .pframe{overflow:hidden}
-  @keyframes kbp{from{transform:scale(1.0)}to{transform:scale(1.06)}}
-  .photo-intro .skip{margin:0;font-family:var(--font-label);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:#FFE6AE;text-align:center;opacity:.9}
-  .photo-intro .skip .bn{font-size:1.25em;text-transform:none;letter-spacing:.02em;margin-top:.3em;color:#fff}
-
   /* ── Momo ── */
   .momo{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.5vw,20px);padding-block:clamp(30px,6vw,50px)}
   .momo-art{position:relative;width:clamp(200px,52vw,340px);aspect-ratio:760/663;max-width:100%;filter:drop-shadow(0 0 10px rgba(255,236,190,.35)) drop-shadow(0 4px 10px rgba(20,4,8,.7))}
@@ -391,13 +369,12 @@
     .rise,.names .ch,.panel{opacity:1;transform:none}
     .rings circle,.flourish .draw{stroke-dashoffset:0}
     .rings .gem{opacity:1}
-    .momo-head,.momo-body,.momo-tongue,.momo-tongue-wrap,.pframe img{animation:none!important}
-    .pframe{transform:none;opacity:1}
+    .momo-head,.momo-body,.momo-tongue,.momo-tongue-wrap{animation:none!important}
     .slides div{animation:none!important;opacity:0}.slides div:first-child{opacity:1!important}
   }
 </style>
 <noscript><style>
-  html:not(.shown){overflow:auto}.gate,.photo-intro{display:none}
+  html:not(.shown){overflow:auto}.gate{display:none}
   .rise,.names .ch,.panel{opacity:1!important;transform:none!important}
   .rings circle,.flourish .draw{stroke-dashoffset:0!important}.rings .gem{opacity:1}
 </style></noscript>
@@ -420,11 +397,6 @@
     <span class="mono">P<i>&amp;</i>S</span>
     <span class="tap">Tap to open<span class="bn">খুলতে ট্যাপ করুন</span></span>
   </button>
-</div>
-
-<div class="photo-intro" id="photo" hidden role="dialog" aria-label="Photo">
-  <figure class="pframe"><img src="family.jpg" alt="The family, dressed for the wedding, with Momo"></figure>
-  <p class="skip">Tap to continue<span class="bn">এগিয়ে যেতে ট্যাপ করুন</span></p>
 </div>
 
 <main class="wrap">
@@ -471,7 +443,7 @@
         <p><b>পিতা :</b> শ্রী প্রণব কুমার মণ্ডল</p>
         <p><b>মাতা :</b> শ্রীমতী জয়া মণ্ডল</p>
         <p><b>বোন :</b> শ্রীমতী শ্রেয়া মণ্ডল</p>
-        <p><b>নিবাস :</b> অশোকনাথ শাস্ত্রী রোড, ডি. এন. স্ট্রীট, ২-য় লেন, কলকাতা</p>
+        <p><b>নিবাস :</b> অশোকনাথ শাস্ত্রী রোড, <span style="white-space:nowrap">ডি. এন. স্ট্রীট ২-য় লেন</span>, কলকাতা</p>
       </div>
     </div>
 
@@ -577,7 +549,7 @@
       <img class="momo-head" alt="" aria-hidden="true" src="momo/head.png">
       <span class="momo-tongue-wrap" aria-hidden="true"><img class="momo-tongue" alt="" src="momo/tongue.png"></span>
     </div>
-    <p class="momo-line">A cute invitation from <span>Momo</span><span class="bn">মোমোর পক্ষ থেকে ছোট্ট আমন্ত্রণ</span></p>
+    <p class="momo-line">A cute invitation from <span>Momo</span></p>
   </section>
 
 
@@ -623,22 +595,7 @@
     setTimeout(function () { gate.hidden = true; }, 2300);
     setTimeout(showPhoto, 1500);
   }
-  /* the photo appears as the gate swings open, then hands over to the invitation */
-  var photo = document.getElementById('photo'), photoShown = false, photoDone = false, photoTimer;
-  function showPhoto() {
-    if (photoShown) return; photoShown = true;
-    photo.hidden = false;
-    requestAnimationFrame(function () { requestAnimationFrame(function () { photo.classList.add('on'); }); });
-    burst(innerWidth / 2, innerHeight * .4, 40);
-    photoTimer = setTimeout(endPhoto, 7000);
-  }
-  function endPhoto() {
-    if (photoDone) return; photoDone = true; clearTimeout(photoTimer);
-    photo.classList.remove('on'); photo.classList.add('off');
-    doc.classList.add('shown');
-    setTimeout(function () { photo.hidden = true; }, 1000);
-  }
-  photo.addEventListener('click', endPhoto);
+  function showPhoto() { doc.classList.add('shown'); }
   seal.addEventListener('click', openGate);
   if (reduce) { gate.hidden = true; doc.classList.add('opened'); opened = true; showPhoto(); }
 
