@@ -364,6 +364,28 @@
   .day.mark::after{content:"";position:absolute;inset:-4%;border-radius:50%;border:2px solid #F5D48A;animation:ping 2.2s ease-out infinite}
   @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
 
+  /* ── Page 2: the letter (Bengali) ── */
+  .letter{background:linear-gradient(160deg,rgba(255,244,232,.08),rgba(58,14,24,.5));text-align:center;font-family:var(--font-bn);line-height:2.05;font-size:clamp(1rem,3.7vw,1.12rem);font-weight:400}
+  .letter .bn,.letter p,.letter h2,.letter h3{font-family:var(--font-bn)}
+  .letter .ltitle{font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.4;margin:.1em 0 0}
+  .letter .ltitle::after{content:"";display:block;width:110px;height:1px;margin:.5em auto 0;background:linear-gradient(90deg,transparent,#F5D48A,transparent)}
+  .letter .sect{margin:1.6em 0 .4em;font-size:1.05em;letter-spacing:.04em;color:#FFE6AE}
+  .letter .sect::before,.letter .sect::after{content:"❖";margin:0 .6em;font-size:.7em;color:#F5D48A}
+  .letter p{margin:.2em 0}
+  .intro-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,26px);text-align:left;margin-top:.8em}
+  @media (max-width:560px){.intro-cols{grid-template-columns:1fr}}
+  .fam{padding:1em 1.1em;border:1px solid rgba(227,189,121,.45);background:rgba(255,255,255,.04);line-height:1.95}
+  .fam h3{margin:0 0 .3em;font-weight:400;font-size:1.02em;color:#FFE6AE;text-align:center}
+  .fam b{font-weight:400;color:#FFE6AE}
+  .det{text-align:left;margin-top:.6em}
+  .det p{padding:.45em 0;border-bottom:1px dashed rgba(227,189,121,.3)}
+  .det p:last-child{border-bottom:0}
+  .det b{font-weight:400;color:#FFE6AE}
+  .invoke{margin:1.8em 0 .2em;letter-spacing:.06em}
+  .body-text{text-align:left;text-indent:1.6em;margin-top:.5em}
+  .signoff{margin-top:1.4em;text-align:right}
+  .signoff p{margin:0}
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     .rise,.names .ch,.panel{opacity:1;transform:none}
@@ -428,6 +450,49 @@
     </div>
     <p class="where-line rise" style="--d:2.9">Model Town Playground<span class="bn">মডেল টাউন প্লেগ্রাউন্ড</span></p>
     <div class="scroll rise" style="--d:3.4" aria-hidden="true"><span>Scroll</span><span class="line"></span></div>
+  </section>
+
+  <section class="panel letter" data-reveal aria-label="বিয়ের চিঠি">
+    <h2 class="ltitle">বিয়ের চিঠি</h2>
+
+    <p class="sect">পরিচিতি</p>
+    <div class="intro-cols">
+      <div class="fam">
+        <h3>পাত্রী</h3>
+        <p><b>পাত্রী :</b> কল্যাণীয়া সুমনা</p>
+        <p><b>পিতা :</b> শ্রী গৌর মণ্ডল</p>
+        <p><b>মাতা :</b> শ্রীমতী অনিতা মণ্ডল</p>
+        <p><b>দিদি :</b> কুমারী মৌ মণ্ডল</p>
+        <p><b>নিবাস :</b> গড়িয়া স্টেশন রোড, কলকাতা</p>
+      </div>
+      <div class="fam">
+        <h3>পাত্র</h3>
+        <p><b>পাত্র :</b> কল্যাণীয় ড. প্রিতম</p>
+        <p><b>পিতা :</b> শ্রী প্রণব কুমার মণ্ডল</p>
+        <p><b>মাতা :</b> শ্রীমতী জয়া মণ্ডল</p>
+        <p><b>বোন :</b> শ্রীমতী শ্রেয়া মণ্ডল</p>
+        <p><b>নিবাস :</b> অশোকনাথ শাস্ত্রী রোড, ডি. এন. স্ট্রীট, ২-য় লেন, কলকাতা</p>
+      </div>
+    </div>
+
+    <p class="sect">অনুষ্ঠান</p>
+    <div class="det">
+      <p><b>শুভবিবাহ –</b> ১৪ই মাঘ, ১৪৩৩ (ইং ২৯শে জানুয়ারী, ২০২৭) শুক্রবার।</p>
+      <p><b>বিবাহবাসর –</b> “মডেল টাউন মাঠ”, গড়িয়া, রাজপুর সোনারপুর, কলকাতা – ৭০০ ০৮৪।</p>
+      <p><b>পথনির্দেশ –</b> গড়িয়া স্টেশন অথবা শহীদ ক্ষুদিরাম মেট্রো স্টেশন হতে রিক্সায় “মডেল টাউন মাঠ”।</p>
+    </div>
+
+    <p class="invoke">॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥</p>
+    <p style="text-align:left">সবিনয় নিবেদন,</p>
+    <p style="text-align:left;padding-left:1.6em">মহাশয় / মহাশয়া,</p>
+    <p class="body-text">প্রজাপতির কৃপায় ও বিধির বিধানে আগামী ১৪ই মাঘ, ১৪৩৩ (ইং ২৯শে জানুয়ারী, ২০২৭) শুক্রবার সন্ধ্যায় শুভ লগ্নে আমাদের স্নেহের কনিষ্ঠা কন্যা কল্যাণীয়া সুমনা-র সহিত অশোকনাথ শাস্ত্রী রোড নিবাসী শ্রী প্রণব কুমার মণ্ডল ও শ্রীমতী জয়া মণ্ডলের একমাত্র পুত্র কল্যাণীয় ড. প্রিতম-এর শুভ বিবাহ সুসম্পন্ন হইবে।</p>
+    <p class="body-text">এতদুপলক্ষে আয়োজিত মাঙ্গলিক অনুষ্ঠানে ও প্রীতিভোজে আপনি / আপনারা উপস্থিত থাকিয়া নবদম্পতিকে আশীর্বাদ দানে কৃতার্থ করিবেন।</p>
+
+    <div class="signoff">
+      <p>বিনীত / বিনীতা</p>
+      <p>শ্রী গৌর মণ্ডল (পিতা)</p>
+      <p>শ্রীমতী অনিতা মণ্ডল (মাতা)</p>
+    </div>
   </section>
 
   <section class="panel" data-reveal>
