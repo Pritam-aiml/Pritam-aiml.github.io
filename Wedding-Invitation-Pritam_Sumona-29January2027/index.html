@@ -76,10 +76,10 @@
   @keyframes drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.15)}}
   .slides div{
     position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;
-    animation:kb 56s linear infinite;animation-delay:calc((var(--n) - 1) * 8s);will-change:opacity,transform;
+    animation:kb 56s linear infinite;animation-delay:calc((var(--n) - 1) * 8s);will-change:opacity,transform;backface-visibility:hidden;
   }
   .slides div:nth-child(even){transform-origin:30% 70%}.slides div:nth-child(odd){transform-origin:70% 30%}
-  @keyframes kb{0%{opacity:0;transform:scale(1)}3%{opacity:1}14.3%{opacity:1}17.5%{opacity:0;transform:scale(1.14)}100%{opacity:0;transform:scale(1.14)}}
+  @keyframes kb{0%{opacity:0;transform:scale(1) translateZ(0)}5%{opacity:1}19.5%{opacity:1}19.6%{opacity:0;transform:scale(1.14) translateZ(0)}100%{opacity:0;transform:scale(1.14) translateZ(0)}}
   .stage video{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     opacity:0;transition:opacity 1.6s ease;
@@ -185,10 +185,10 @@
   /* Hero entrance, started when the gate opens */
   .rise{opacity:0}
   html.shown .rise{animation:rise 1.2s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*1s + .3s) forwards}
-  @keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
   .names .ch{opacity:0}
-  html.shown .names .ch{animation:letter 1s cubic-bezier(.2,.8,.2,1) calc(1s + var(--i)*.09s) forwards,glow 5s ease-in-out 3.5s infinite}
-  @keyframes letter{from{opacity:0;transform:translateY(40px) rotate(6deg) scale(.8);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+  html.shown .names .ch{animation:letter 1s cubic-bezier(.2,.8,.2,1) calc(1s + var(--i)*.09s) forwards}
+  @keyframes letter{from{opacity:0;transform:translateY(40px) rotate(6deg) scale(.8)}to{opacity:1;transform:none}}
   @keyframes glow{50%{text-shadow:0 0 30px rgba(227,189,121,.85),0 2px 24px rgba(30,6,12,.55)}}
   html.shown .rings circle{animation:draw 2s ease-out .5s forwards}
   html.shown .rings circle+circle{animation-delay:.9s}
