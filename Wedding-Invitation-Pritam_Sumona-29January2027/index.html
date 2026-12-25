@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-J1pLHnaf8oLYoIgpKgfj7fA+ZcG0qZB1m2KngrP1btk='; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-Rt7E0EnnGEwCkHaSIKaiG6ovSqjNjez71bVWdsf/WeU='; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 
@@ -286,6 +286,19 @@
   .qr figcaption{color:var(--ink-soft)}
   .unit{background:rgba(255,255,255,.04);border-color:rgba(227,189,121,.5)}
 
+
+  /* ── Photo shown after the gate opens, blended into the background ── */
+  .photo-intro{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,rgba(30,6,12,.18),rgba(30,6,12,.5));opacity:0;transition:opacity 1.2s ease;cursor:pointer;padding:20px}
+  .photo-intro.on{opacity:1}
+  .photo-intro.off{opacity:0;pointer-events:none}
+  .pframe{margin:0;position:relative;transform:scale(.92);opacity:0;transition:transform 1.8s cubic-bezier(.2,.9,.25,1),opacity 1.4s ease;filter:drop-shadow(0 0 40px rgba(227,189,121,.35))}
+  .photo-intro.on .pframe{transform:scale(1);opacity:1}
+  .pframe img{display:block;max-width:min(88vw,520px);max-height:76svh;width:auto;height:auto;animation:kbp 9s ease-out forwards;
+    -webkit-mask-image:radial-gradient(ellipse 68% 66% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 68% 66% at 50% 50%,#000 55%,transparent 100%)}
+  @keyframes kbp{from{transform:scale(1)}to{transform:scale(1.06)}}
+  .photo-intro .skip{margin:0;font-family:var(--font-label);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:#FFE6AE;text-align:center;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .photo-intro .skip .bn{font-size:1.25em;text-transform:none;letter-spacing:.02em;margin-top:.3em;color:#fff}
+
   /* ── Momo ── */
   .momo{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.5vw,20px);padding-block:clamp(30px,6vw,50px)}
   .momo-art{position:relative;width:clamp(200px,52vw,340px);aspect-ratio:760/663;max-width:100%;filter:drop-shadow(0 0 10px rgba(255,236,190,.35)) drop-shadow(0 4px 10px rgba(20,4,8,.7))}
@@ -390,7 +403,7 @@
   }
 </style>
 <noscript><style>
-  html:not(.shown){overflow:auto}.gate{display:none}
+  html:not(.shown){overflow:auto}.gate,.photo-intro{display:none}
   .rise,.names .ch,.panel{opacity:1!important;transform:none!important}
   .rings circle,.flourish .draw{stroke-dashoffset:0!important}.rings .gem{opacity:1}
 </style></noscript>
@@ -404,6 +417,11 @@
 <canvas id="fx" aria-hidden="true"></canvas>
 <audio id="music" src="music.mp3?v=4" loop preload="auto"></audio>
 <button class="music" id="musicBtn" type="button" aria-label="Mute music / গান বন্ধ করুন" aria-pressed="true"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+
+<div class="photo-intro" id="photo" hidden role="dialog" aria-label="Photo">
+  <figure class="pframe"><img src="family.jpg" alt="The family, dressed for the wedding, with Momo"></figure>
+  <p class="skip">Tap to continue<span class="bn">এগিয়ে যেতে ট্যাপ করুন</span></p>
+</div>
 
 <div class="gate" id="gate">
   <div class="door l"></div><div class="door r"></div>
@@ -602,7 +620,21 @@
     setTimeout(function () { gate.hidden = true; }, 2300);
     setTimeout(showPhoto, 1500);
   }
-  function showPhoto() { doc.classList.add('shown'); }
+  var photo = document.getElementById('photo'), photoShown = false, photoDone = false, photoTimer;
+  function showPhoto() {
+    if (photoShown) return; photoShown = true;
+    photo.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { photo.classList.add('on'); }); });
+    burst(innerWidth / 2, innerHeight * .4, 40);
+    photoTimer = setTimeout(endPhoto, 7000);
+  }
+  function endPhoto() {
+    if (photoDone) return; photoDone = true; clearTimeout(photoTimer);
+    photo.classList.remove('on'); photo.classList.add('off');
+    doc.classList.add('shown');
+    setTimeout(function () { photo.hidden = true; }, 1200);
+  }
+  photo.addEventListener('click', endPhoto);
 
   /* music: starts from the tap on the seal (the tap lets phones play sound); file already starts 10 s into the song */
   var song = document.getElementById('music'), mbtn = document.getElementById('musicBtn');
