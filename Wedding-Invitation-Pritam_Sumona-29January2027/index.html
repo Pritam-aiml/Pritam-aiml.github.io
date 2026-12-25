@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-0Uv7FAM4upWzbPxEZMYYBFeutkA1QRzogKI0rFfVjoA='; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-qMBH2kRPqutpZFSxFTMaKht+o/VeDqKaAiHzHRdoA/k='; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 
@@ -607,23 +607,64 @@
   /* music: starts from the tap on the seal (the tap lets phones play sound); file already starts 10 s into the song */
   var song = document.getElementById('music'), mbtn = document.getElementById('musicBtn');
   var muted = false;
+  /* Two ways to play the same song. The normal audio element goes first; if the browser ever
+     pauses or drops it, Web Audio (decoded in memory, unlocked by the same tap) takes over. */
+  var ac = null, buf = null, wsrc = null, wgain = null, usingWA = false, startedAt = 0;
+  function log(m) { if (window.__log) window.__log(m); }
+  function unlockWA() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ac = new AC(); if (ac.resume) ac.resume();
+      var sb = ac.createBuffer(1, 1, 22050), ss = ac.createBufferSource(); ss.buffer = sb; ss.connect(ac.destination); ss.start(0);
+      fetch('music.mp3?v=3').then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
+        return new Promise(function (ok, no) { var p = ac.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); });
+      }).then(function (d) { buf = d; log('decoded ' + d.duration.toFixed(0) + 's'); if (usingWA) startWA(); }).catch(function (e) { log('decode failed'); });
+    } catch (e) { ac = null; }
+  }
+  function startWA() {
+    if (!ac || !buf || wsrc) return;
+    try {
+      if (ac.state !== 'running' && ac.resume) ac.resume();
+      wgain = ac.createGain(); wgain.gain.value = muted ? 0 : .9; wgain.connect(ac.destination);
+      wsrc = ac.createBufferSource(); wsrc.buffer = buf; wsrc.loop = true; wsrc.connect(wgain); wsrc.start(0);
+      log('web audio playing');
+    } catch (e) { wsrc = null; }
+  }
+  function switchToWA() {
+    if (usingWA || !ac) return;
+    usingWA = true; song.pause(); log('switched to web audio'); startWA();
+  }
   function resume() {
-    if (muted || document.hidden) return;
+    if (muted) return;
+    if (usingWA) { if (ac && ac.state !== 'running' && ac.resume) ac.resume(); return; }
     var p = song.play(); if (p && p.catch) p.catch(function () {});
   }
   function startSong() {
-    song.volume = .9;
+    song.volume = .9; startedAt = Date.now();
+    unlockWA();
     var p = song.play();
-    if (p && p.catch) p.catch(function () { setTimeout(resume, 400); });
+    if (p && p.catch) p.catch(function () { setTimeout(function () { if (!muted) switchToWA(); }, 300); });
+    [1500, 3000, 6000].forEach(function (ms) {
+      setTimeout(function () {
+        if (muted || usingWA) return;
+        if (song.paused || song.currentTime < ms / 1000 * .5) { log('audio element not progressing'); switchToWA(); }
+      }, ms);
+    });
   }
-  /* if the browser pauses or drops the song on its own, pick it straight back up */
-  song.addEventListener('pause', function () { if (opened && !muted && !document.hidden && !song.ended) setTimeout(resume, 250); });
+  song.addEventListener('pause', function () { if (opened && !muted && !usingWA && !song.ended) setTimeout(function () { if (!muted && !usingWA && song.paused) switchToWA(); }, 250); });
   ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
-    document.addEventListener(ev, function () { if (opened && !muted && song.paused) resume(); }, { passive: true });
+    document.addEventListener(ev, function () { if (!opened || muted) return; if (usingWA) resume(); else if (song.paused) resume(); }, { passive: true });
   });
   song.addEventListener('ended', function () { song.currentTime = 0; resume(); });
-  song.addEventListener('error', function () { if (opened && !muted) setTimeout(function () { song.load(); resume(); }, 800); });
-  song.addEventListener('stalled', function () { if (opened && !muted) setTimeout(resume, 1500); });
+  song.addEventListener('error', function () { if (opened && !muted) { log('audio element error'); switchToWA(); } });
+  song.addEventListener('stalled', function () { if (opened && !muted) setTimeout(function () { if (!muted && !usingWA && song.readyState < 3) switchToWA(); }, 2500); });
+  mbtn.addEventListener('click', function () {
+    muted = !muted;
+    mbtn.classList.toggle('off', muted); mbtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    mbtn.setAttribute('aria-label', muted ? 'Play music / গান চালান' : 'Mute music / গান বন্ধ করুন');
+    if (usingWA) { if (wgain) wgain.gain.value = muted ? 0 : .9; if (!muted) resume(); }
+    else if (muted) song.pause(); else { song.volume = .9; resume(); }
+  });
 
   /* open the page with ?debug to see what the audio is doing on your phone */
   if (/debug/.test(location.search)) {
@@ -631,6 +672,8 @@
     box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;max-height:36vh;overflow:auto;margin:0;padding:6px;font:11px/1.3 monospace;background:rgba(0,0,0,.85);color:#9f9;z-index:999;white-space:pre-wrap';
     document.body.appendChild(box);
     var t0 = Date.now();
+    window.__log = function (m) { box.textContent += ((Date.now() - t0) / 1000).toFixed(1) + 's ' + m + '\n'; box.scrollTop = box.scrollHeight; };
+    window.__dbg = function () { return { wa: usingWA, ac: ac && ac.state, act: ac && ac.currentTime, buf: !!buf, src: !!wsrc }; };
     ['loadstart','loadedmetadata','canplay','play','playing','pause','ended','error','stalled','waiting','suspend','abort','emptied','volumechange'].forEach(function (e) {
       song.addEventListener(e, function () {
         box.textContent += ((Date.now() - t0) / 1000).toFixed(1) + 's ' + e + ' t=' + song.currentTime.toFixed(1) + (song.error ? ' err=' + song.error.code : '') + '\n';
@@ -640,12 +683,6 @@
     document.addEventListener('visibilitychange', function () { box.textContent += ((Date.now() - t0) / 1000).toFixed(1) + 's visibility=' + document.visibilityState + '\n'; });
     box.textContent = (navigator.userAgent) + '\n';
   }
-  mbtn.addEventListener('click', function () {
-    muted = !muted;
-    mbtn.classList.toggle('off', muted); mbtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
-    mbtn.setAttribute('aria-label', muted ? 'Play music / গান চালান' : 'Mute music / গান বন্ধ করুন');
-    if (muted) song.pause(); else { song.volume = .9; resume(); }
-  });
 
   seal.addEventListener('click', openGate);
   if (reduce) { gate.hidden = true; doc.classList.add('opened'); opened = true; showPhoto(); }
