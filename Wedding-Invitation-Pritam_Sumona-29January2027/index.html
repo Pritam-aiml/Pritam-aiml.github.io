@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-IGueHueJe+I8AkaG70OzbBROmu+Dz4o9cd7GTuDDAQE='; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-i/NUuEvzhj6CS20MI1WVD3WZW0+qxGirH9ogFNy+5ls='; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 
@@ -618,28 +618,29 @@
 
   /* music: starts from the tap on the seal (the tap lets phones play sound); file already starts 10 s into the song */
   var song = document.getElementById('music'), mbtn = document.getElementById('musicBtn');
-  var muted = false, fadeT;
-  function fadeTo(v, ms) {
-    clearInterval(fadeT); var from = song.volume, t0 = Date.now();
-    fadeT = setInterval(function () {
-      var k = Math.min(1, (Date.now() - t0) / ms); song.volume = from + (v - from) * k;
-      if (k >= 1) clearInterval(fadeT);
-    }, 50);
+  var muted = false;
+  function resume() {
+    if (muted || document.hidden) return;
+    var p = song.play(); if (p && p.catch) p.catch(function () {});
   }
   function startSong() {
-    song.volume = 0;
-    var p = song.play(); if (p && p.catch) p.catch(function () { mbtn.classList.add('off'); muted = true; });
-    if (!muted) fadeTo(.85, 2500);
+    song.volume = .9;
+    var p = song.play();
+    if (p && p.catch) p.catch(function () { setTimeout(resume, 400); });
   }
+  /* if the browser pauses or drops the song on its own, pick it straight back up */
+  song.addEventListener('pause', function () { if (opened && !muted && !document.hidden && !song.ended) setTimeout(resume, 250); });
+  song.addEventListener('ended', function () { song.currentTime = 0; resume(); });
+  song.addEventListener('error', function () { if (opened && !muted) setTimeout(function () { song.load(); resume(); }, 800); });
+  song.addEventListener('stalled', function () { if (opened && !muted) setTimeout(resume, 1500); });
   mbtn.addEventListener('click', function () {
     muted = !muted;
     mbtn.classList.toggle('off', muted); mbtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
     mbtn.setAttribute('aria-label', muted ? 'Play music / গান চালান' : 'Mute music / গান বন্ধ করুন');
-    if (muted) { fadeTo(0, 400); setTimeout(function () { if (muted) song.pause(); }, 450); }
-    else { var p = song.play(); if (p && p.catch) p.catch(function () {}); fadeTo(.85, 800); }
+    if (muted) song.pause(); else { song.volume = .9; resume(); }
   });
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) song.pause(); else if (opened && !muted) { var p = song.play(); if (p && p.catch) p.catch(function () {}); }
+    if (document.hidden) song.pause(); else if (opened) resume();
   });
   seal.addEventListener('click', openGate);
   if (reduce) { gate.hidden = true; doc.classList.add('opened'); opened = true; showPhoto(); }
