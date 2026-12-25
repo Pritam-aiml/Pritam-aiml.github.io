@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-YCJjbwthfhUPormE/xtkWxYxvgRBzV0OiYPale/cni0='; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-IGueHueJe+I8AkaG70OzbBROmu+Dz4o9cd7GTuDDAQE='; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 
@@ -364,6 +364,22 @@
   .signoff{margin-top:1.4em;text-align:right}
   .signoff p{margin:0}
 
+  /* ── Music button ── */
+  .music{
+    position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:40;
+    width:46px;height:46px;border-radius:50%;display:none;place-items:center;cursor:pointer;
+    background:rgba(58,14,24,.62);border:1px solid #E3BD79;color:#F5D48A;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 18px rgba(227,189,121,.3);
+  }
+  html.opened .music{display:grid}
+  .music:focus-visible{outline:2px solid #F5D48A;outline-offset:3px}
+  .music .eq{display:flex;align-items:flex-end;gap:3px;height:16px}
+  .music .eq i{width:3px;background:currentColor;border-radius:2px;height:5px;animation:eq 1s ease-in-out infinite}
+  .music .eq i:nth-child(2){animation-delay:.2s}.music .eq i:nth-child(3){animation-delay:.45s}
+  @keyframes eq{0%,100%{height:4px}50%{height:16px}}
+  .music.off .eq i{animation:none;height:4px;opacity:.55}
+  .music.off::after{content:"";position:absolute;width:26px;height:1.5px;background:#F5D48A;transform:rotate(-45deg)}
+
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     .rise,.names .ch,.panel{opacity:1;transform:none}
@@ -389,6 +405,8 @@
   </video>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<button class="music" id="musicBtn" type="button" aria-label="Mute music / গান বন্ধ করুন" aria-pressed="true"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 
 <div class="gate" id="gate">
   <div class="door l"></div><div class="door r"></div>
@@ -591,11 +609,38 @@
   function openGate() {
     if (opened) return; opened = true;
     gate.classList.add('open'); doc.classList.add('opened');
+    startSong();
     playVid(); burst(innerWidth / 2, innerHeight / 2, 70);
     setTimeout(function () { gate.hidden = true; }, 2300);
     setTimeout(showPhoto, 1500);
   }
   function showPhoto() { doc.classList.add('shown'); }
+
+  /* music: starts from the tap on the seal (the tap lets phones play sound); file already starts 10 s into the song */
+  var song = document.getElementById('music'), mbtn = document.getElementById('musicBtn');
+  var muted = false, fadeT;
+  function fadeTo(v, ms) {
+    clearInterval(fadeT); var from = song.volume, t0 = Date.now();
+    fadeT = setInterval(function () {
+      var k = Math.min(1, (Date.now() - t0) / ms); song.volume = from + (v - from) * k;
+      if (k >= 1) clearInterval(fadeT);
+    }, 50);
+  }
+  function startSong() {
+    song.volume = 0;
+    var p = song.play(); if (p && p.catch) p.catch(function () { mbtn.classList.add('off'); muted = true; });
+    if (!muted) fadeTo(.85, 2500);
+  }
+  mbtn.addEventListener('click', function () {
+    muted = !muted;
+    mbtn.classList.toggle('off', muted); mbtn.setAttribute('aria-pressed', muted ? 'false' : 'true');
+    mbtn.setAttribute('aria-label', muted ? 'Play music / গান চালান' : 'Mute music / গান বন্ধ করুন');
+    if (muted) { fadeTo(0, 400); setTimeout(function () { if (muted) song.pause(); }, 450); }
+    else { var p = song.play(); if (p && p.catch) p.catch(function () {}); fadeTo(.85, 800); }
+  });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) song.pause(); else if (opened && !muted) { var p = song.play(); if (p && p.catch) p.catch(function () {}); }
+  });
   seal.addEventListener('click', openGate);
   if (reduce) { gate.hidden = true; doc.classList.add('opened'); opened = true; showPhoto(); }
 
