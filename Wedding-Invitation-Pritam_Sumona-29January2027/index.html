@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-qMBH2kRPqutpZFSxFTMaKht+o/VeDqKaAiHzHRdoA/k='; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-J1pLHnaf8oLYoIgpKgfj7fA+ZcG0qZB1m2KngrP1btk='; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 
@@ -402,7 +402,7 @@
   <div class="slides"><div style="--n:1;background-image:url(bg/1.jpg)"></div><div style="--n:2;background-image:url(bg/2.jpg)"></div><div style="--n:3;background-image:url(bg/3.jpg)"></div><div style="--n:4;background-image:url(bg/4.jpg)"></div><div style="--n:5;background-image:url(bg/5.jpg)"></div><div style="--n:6;background-image:url(bg/6.jpg)"></div><div style="--n:7;background-image:url(bg/7.jpg)"></div></div>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
-<audio id="music" src="music.mp3?v=3" loop preload="auto"></audio>
+<audio id="music" src="music.mp3?v=4" loop preload="auto"></audio>
 <button class="music" id="musicBtn" type="button" aria-label="Mute music / গান বন্ধ করুন" aria-pressed="true"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
 
 <div class="gate" id="gate">
@@ -616,7 +616,7 @@
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       ac = new AC(); if (ac.resume) ac.resume();
       var sb = ac.createBuffer(1, 1, 22050), ss = ac.createBufferSource(); ss.buffer = sb; ss.connect(ac.destination); ss.start(0);
-      fetch('music.mp3?v=3').then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
+      fetch('music.mp3?v=4').then(function (r) { return r.arrayBuffer(); }).then(function (ab) {
         return new Promise(function (ok, no) { var p = ac.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); });
       }).then(function (d) { buf = d; log('decoded ' + d.duration.toFixed(0) + 's'); if (usingWA) startWA(); }).catch(function (e) { log('decode failed'); });
     } catch (e) { ac = null; }
