@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-39h5gcFTam9kvVCfhHOLce4EOQMKZZ84g92lwHkHYuw='; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-0Uv7FAM4upWzbPxEZMYYBFeutkA1QRzogKI0rFfVjoA='; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 
@@ -400,9 +400,6 @@
 <div class="stage" id="stage" aria-hidden="true">
   <div class="glow"></div>
   <div class="slides"><div style="--n:1;background-image:url(bg/1.jpg)"></div><div style="--n:2;background-image:url(bg/2.jpg)"></div><div style="--n:3;background-image:url(bg/3.jpg)"></div><div style="--n:4;background-image:url(bg/4.jpg)"></div><div style="--n:5;background-image:url(bg/5.jpg)"></div><div style="--n:6;background-image:url(bg/6.jpg)"></div><div style="--n:7;background-image:url(bg/7.jpg)"></div></div>
-  <video id="bg" muted loop playsinline preload="auto" disablepictureinpicture>
-    <source src="background.mp4" type="video/mp4">
-  </video>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <audio id="music" src="music.mp3?v=3" loop preload="auto"></audio>
@@ -592,14 +589,7 @@
     if (el.nextElementSibling && el.nextElementSibling.classList.contains('amp')) i += 1;
   });
 
-  /* background video: fades in once it can really play; stays hidden if the file is missing */
-  var stage = document.getElementById('stage');
-  var vid = document.getElementById('bg');
-  var saveData = navigator.connection && navigator.connection.saveData;
-  if (saveData) { vid.removeAttribute('preload'); vid.querySelectorAll('source').forEach(function (s) { s.remove(); }); }
-  vid.addEventListener('canplay', function () { stage.classList.add('has-video'); });
-  vid.addEventListener('error', function () { stage.classList.remove('has-video'); }, true);
-  function playVid() { var p = vid.play && vid.play(); if (p && p.catch) p.catch(function () {}); }
+  function playVid() {}
 
   /* gate */
   var gate = document.getElementById('gate'), seal = document.getElementById('seal');
@@ -628,6 +618,9 @@
   }
   /* if the browser pauses or drops the song on its own, pick it straight back up */
   song.addEventListener('pause', function () { if (opened && !muted && !document.hidden && !song.ended) setTimeout(resume, 250); });
+  ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (opened && !muted && song.paused) resume(); }, { passive: true });
+  });
   song.addEventListener('ended', function () { song.currentTime = 0; resume(); });
   song.addEventListener('error', function () { if (opened && !muted) setTimeout(function () { song.load(); resume(); }, 800); });
   song.addEventListener('stalled', function () { if (opened && !muted) setTimeout(resume, 1500); });
