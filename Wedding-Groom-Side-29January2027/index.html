@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-voq+QgLj23os5XZljhh4L+wPPFRfOGZp9JLKS4r2N18='; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-cIjOGtYzuFulFNgR4bSKcy4s5EJY1AjgB7Z0Tfc5KUM='; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 
@@ -32,7 +32,7 @@
 
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="preview.jpg">
-<meta name="theme-color" content="#3A0E18">
+<meta name="theme-color" content="#0A1A3A">
 
 <style>
   @font-face{font-family:"Pinyon Script";src:url(fonts/pinyon-script-latin-400-normal.woff2) format("woff2");font-display:swap}
@@ -45,7 +45,7 @@
   @font-face{font-family:"Noto Serif Bengali";font-weight:400;src:url(fonts/noto-serif-bengali-bengali-400-normal.woff2) format("woff2");font-display:swap}
 
   :root{
-    --ink:#5E1A26; --ink-soft:#8A4450; --deep:#3A0E18;
+    --ink:#11264E; --ink-soft:#4A6694; --deep:#0A1A3A;
     --gilt:#B08642; --gilt-hi:#E3BD79; --gilt-pale:#D9BE8A;
     --cream:#FBF2E8; --plate:rgba(251,242,232,.92);
     --font-script:"Pinyon Script",'Apple Chancery',cursive;
@@ -69,7 +69,7 @@
     position:absolute;inset:-20%;
     background:
       radial-gradient(40% 35% at 25% 30%,rgba(176,134,66,.38),transparent 70%),
-      radial-gradient(45% 40% at 78% 65%,rgba(150,40,60,.55),transparent 70%),
+      radial-gradient(45% 40% at 78% 65%,rgba(40,80,170,.55),transparent 70%),
       radial-gradient(35% 30% at 55% 95%,rgba(227,189,121,.25),transparent 70%);
     animation:drift 22s ease-in-out infinite alternate;
   }
@@ -88,8 +88,8 @@
   .stage::after{ /* keeps text readable over any footage */
     content:"";position:absolute;inset:0;
     background:
-      radial-gradient(120% 90% at 50% 40%,rgba(58,14,24,.3),rgba(58,14,24,.72) 100%),
-      linear-gradient(180deg,rgba(58,14,24,.35),rgba(58,14,24,.15) 40%,rgba(58,14,24,.5));
+      radial-gradient(120% 90% at 50% 40%,rgba(10,26,58,.3),rgba(10,26,58,.72) 100%),
+      linear-gradient(180deg,rgba(10,26,58,.35),rgba(10,26,58,.15) 40%,rgba(10,26,58,.5));
   }
   #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
 
@@ -100,7 +100,7 @@
     background:
       linear-gradient(180deg,rgba(255,255,255,.04),transparent 30%,rgba(0,0,0,.25)),
       repeating-linear-gradient(90deg,rgba(176,134,66,.07) 0 2px,transparent 2px 22px),
-      #4A1220;
+      #0E2146;
     transition:transform 1.9s cubic-bezier(.65,0,.25,1);
   }
   .door::before{content:"";position:absolute;inset:clamp(14px,3vw,32px);border:1px solid rgba(227,189,121,.6)}
@@ -120,7 +120,7 @@
   .seal .mono{
     display:flex;align-items:center;justify-content:center;white-space:nowrap;width:clamp(120px,34vw,164px);aspect-ratio:1;border-radius:50%;
     font-family:var(--font-display);font-weight:500;font-size:clamp(2.2rem,9.5vw,3.2rem);line-height:1;letter-spacing:.02em;
-    color:#FFF4D6;background:radial-gradient(circle,rgba(58,14,24,.75),rgba(58,14,24,.45));
+    color:#FFF4D6;background:radial-gradient(circle,rgba(10,26,58,.75),rgba(10,26,58,.45));
     border:1.5px solid var(--gilt-hi);box-shadow:0 0 0 6px rgba(227,189,121,.18),0 0 34px rgba(227,189,121,.45);
     text-shadow:0 2px 10px rgba(0,0,0,.6);animation:pulse 3s ease-in-out infinite;
   }
@@ -145,7 +145,7 @@
   .hero{--gilt-pale:#F5DDA4;
     min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;color:var(--cream);padding:clamp(60px,12vw,100px) 0 40px;position:relative;
-    text-shadow:0 2px 24px rgba(30,6,12,.55);
+    text-shadow:0 2px 24px rgba(5,13,32,.55);
   }
   .label{font-family:var(--font-label);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;margin:0;color:var(--gilt-pale)}
   .label .bn{font-size:1.3em;text-transform:none;letter-spacing:.02em;margin-top:.45em;color:var(--cream);opacity:.9}
@@ -189,7 +189,7 @@
   .names .ch{opacity:0}
   html.shown .names .ch{animation:letter 1s cubic-bezier(.2,.8,.2,1) calc(1s + var(--i)*.09s) forwards}
   @keyframes letter{from{opacity:0;transform:translateY(40px) rotate(6deg) scale(.8)}to{opacity:1;transform:none}}
-  @keyframes glow{50%{text-shadow:0 0 30px rgba(227,189,121,.85),0 2px 24px rgba(30,6,12,.55)}}
+  @keyframes glow{50%{text-shadow:0 0 30px rgba(227,189,121,.85),0 2px 24px rgba(5,13,32,.55)}}
   html.shown .rings circle{animation:draw 2s ease-out .5s forwards}
   html.shown .rings circle+circle{animation-delay:.9s}
   html.shown .rings .gem{animation:gem 1.2s ease-out 2.2s forwards,twinkle 3s ease-in-out 3.4s infinite}
@@ -272,23 +272,23 @@
     backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
     border-color:rgba(217,190,138,.7);
   }
-  .panel{--ink:#FFFFFF;--ink-soft:#FFE6AE;color:var(--ink);font-weight:500;text-shadow:0 1px 16px rgba(20,4,8,.9),0 0 4px rgba(20,4,8,.7),0 0 18px rgba(255,236,190,.25);border-color:rgba(227,189,121,.5)}
+  .panel{--ink:#FFFFFF;--ink-soft:#FFE6AE;color:var(--ink);font-weight:500;text-shadow:0 1px 16px rgba(4,10,26,.9),0 0 4px rgba(4,10,26,.7),0 0 18px rgba(255,236,190,.25);border-color:rgba(227,189,121,.5)}
   .panel .flourish{color:#F5D48A}
   .panel .label{color:#FFE6AE}
   .panel .label .bn,.panel .unit>span .bn{color:#fff}
   .unit>span{color:#FFE6AE}
   .unit b{color:#fff}
   .btn,.qr a{text-shadow:none}
-  .btn{background:var(--gilt-hi);border-color:var(--gilt-hi);color:#3A0E18}
+  .btn{background:var(--gilt-hi);border-color:var(--gilt-hi);color:#0A1A3A}
   .btn:hover{background:#F3D9A0;border-color:#F3D9A0}
   .btn.ghost{background:rgba(255,255,255,.05);color:var(--cream);border-color:rgba(251,242,232,.7)}
-  .btn.ghost:hover{background:var(--cream);color:#3A0E18}
+  .btn.ghost:hover{background:var(--cream);color:#0A1A3A}
   .qr figcaption{color:var(--ink-soft)}
   .unit{background:rgba(255,255,255,.04);border-color:rgba(227,189,121,.5)}
 
 
   /* ── Photo shown after the gate opens, blended into the background ── */
-  .photo-intro{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,rgba(30,6,12,.18),rgba(30,6,12,.5));opacity:0;transition:opacity 1.2s ease;cursor:pointer;padding:20px}
+  .photo-intro{position:fixed;inset:0;z-index:55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at center,rgba(5,13,32,.18),rgba(5,13,32,.5));opacity:0;transition:opacity 1.2s ease;cursor:pointer;padding:20px}
   .photo-intro.on{opacity:1}
   .photo-intro.off{opacity:0;pointer-events:none}
   .pframe{margin:0;position:relative;transform:scale(.92);opacity:0;transition:transform 1.8s cubic-bezier(.2,.9,.25,1),opacity 1.4s ease;filter:drop-shadow(0 0 40px rgba(227,189,121,.35))}
@@ -301,7 +301,7 @@
 
   /* ── Momo ── */
   .momo{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.5vw,20px);padding-block:clamp(30px,6vw,50px)}
-  .momo-art{position:relative;width:clamp(200px,52vw,340px);aspect-ratio:760/663;max-width:100%;filter:drop-shadow(0 0 10px rgba(255,236,190,.35)) drop-shadow(0 4px 10px rgba(20,4,8,.7))}
+  .momo-art{position:relative;width:clamp(200px,52vw,340px);aspect-ratio:760/663;max-width:100%;filter:drop-shadow(0 0 10px rgba(255,236,190,.35)) drop-shadow(0 4px 10px rgba(4,10,26,.7))}
   .momo-art img{position:absolute;inset:0;width:100%;height:100%;display:block}
   .momo-head{transform-origin:50% 61%;animation:momo-shake 2.6s ease-in-out infinite}
   .momo-body{animation:momo-breathe 3.4s ease-in-out infinite}
@@ -315,8 +315,8 @@
   .momo-line .bn{font-size:.9em;margin-top:.3em;font-style:normal}
 
   /* Momo: solid cream card so she is clearly visible */
-  .panel.momo{--ink:#5E1A26;--ink-soft:#8A4450;color:var(--ink);text-shadow:none;background:rgba(251,242,232,.96);border-color:rgba(176,134,66,.7);font-weight:500}
-  .panel.momo .momo-art{filter:drop-shadow(0 6px 10px rgba(94,26,38,.12))}
+  .panel.momo{--ink:#11264E;--ink-soft:#4A6694;color:var(--ink);text-shadow:none;background:rgba(251,242,232,.96);border-color:rgba(176,134,66,.7);font-weight:500}
+  .panel.momo .momo-art{filter:drop-shadow(0 6px 10px rgba(17,38,78,.12))}
   .panel.momo .momo-line{color:var(--ink-soft)}
   .panel.momo .momo-line .bn{color:var(--ink)}
   .panel.momo .momo-line span:first-of-type{color:var(--ink)}
@@ -338,7 +338,7 @@
   .hidden-num{font-style:italic;font-size:.82em;letter-spacing:0;color:var(--ink-soft)}
   .person button{
     font-family:var(--font-label);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;
-    padding:.85em 1.5em;border:1px solid #F5D48A;background:#F5D48A;color:#3A0E18;text-shadow:none
+    padding:.85em 1.5em;border:1px solid #F5D48A;background:#F5D48A;color:#0A1A3A;text-shadow:none
   }
   .person button.copy{background:transparent;color:var(--cream);border-color:rgba(251,242,232,.7)}
   .person button .bn{font-size:1.15em;text-transform:none;letter-spacing:.01em;margin-top:.2em}
@@ -349,14 +349,14 @@
   .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(4px,1.2vw,8px);max-width:420px;margin:1.3em auto 0}
   .dow{font-family:var(--font-label);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#F5D48A;padding-bottom:.5em;border-bottom:1px solid rgba(227,189,121,.4);margin-bottom:.3em}
   .day{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(1rem,3.8vw,1.2rem);font-variant-numeric:tabular-nums;position:relative}
-  .day.mark{color:#3A0E18;text-shadow:none;font-weight:600}
+  .day.mark{color:#0A1A3A;text-shadow:none;font-weight:600}
   .day.mark b{font-weight:600;position:relative;z-index:1;font-size:1.12em}
   .day.mark::before{content:"";position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE8B0,#E3BD79 60%,#B08642);box-shadow:0 0 18px rgba(227,189,121,.7)}
   .day.mark::after{content:"";position:absolute;inset:-4%;border-radius:50%;border:2px solid #F5D48A;animation:ping 2.2s ease-out infinite}
   @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
 
   /* ── Page 2: the letter (Bengali) ── */
-  .letter{background:linear-gradient(160deg,rgba(255,244,232,.08),rgba(58,14,24,.5));text-align:center;font-family:var(--font-bn);line-height:2.05;font-size:clamp(1rem,3.7vw,1.12rem);font-weight:400}
+  .letter{background:linear-gradient(160deg,rgba(255,244,232,.08),rgba(10,26,58,.5));text-align:center;font-family:var(--font-bn);line-height:2.05;font-size:clamp(1rem,3.7vw,1.12rem);font-weight:400}
   .letter .bn,.letter p,.letter h2,.letter h3{font-family:var(--font-bn)}
   .letter .ltitle{font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.4;margin:.1em 0 0}
   .letter .ltitle::after{content:"";display:block;width:110px;height:1px;margin:.5em auto 0;background:linear-gradient(90deg,transparent,#F5D48A,transparent)}
@@ -381,7 +381,7 @@
   .music{
     position:fixed;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:40;
     width:46px;height:46px;border-radius:50%;display:none;place-items:center;cursor:pointer;
-    background:rgba(58,14,24,.62);border:1px solid #E3BD79;color:#F5D48A;
+    background:rgba(10,26,58,.62);border:1px solid #E3BD79;color:#F5D48A;
     backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 18px rgba(227,189,121,.3);
   }
   html.opened .music{display:grid}
@@ -511,7 +511,7 @@
       <a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Reception%20%E2%80%94%20Pritam%20%26%20Sumona&amp;dates=20270131T190000/20270131T220000&amp;ctz=Asia/Kolkata&amp;location=Megher%20Palak&amp;details=Together%20with%20our%20families%2C%20please%20join%20us%20for%20the%20reception." target="_blank" rel="noopener noreferrer">Save the date<span class="bn">দিনটি মনে রাখুন</span></a>
     </div>
     <figure class="qr" style="margin-bottom:0">
-      <a href="https://maps.app.goo.gl/8U6hnYYcw1WaP1Y58" target="_blank" rel="noopener noreferrer" aria-label="Open Megher Palak in Google Maps"><img alt="QR code to the Megher Palak map location" src="data:image/png;base64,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"></a>
+      <a href="https://maps.app.goo.gl/8U6hnYYcw1WaP1Y58" target="_blank" rel="noopener noreferrer" aria-label="Open Megher Palak in Google Maps"><img alt="QR code to the Megher Palak map location" src="data:image/png;base64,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"></a>
       <figcaption>Scan for the map location<span class="bn">ম্যাপের লোকেশনের জন্য স্ক্যান করুন</span></figcaption>
     </figure>
   </section>
@@ -739,7 +739,7 @@
   /* falling petals and gold sparkles */
   var cv = document.getElementById('fx'), cx = cv.getContext('2d');
   var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), parts = [];
-  var cols = ['#C9506A', '#9E2A44', '#E8A3B0', '#F2C6CF', '#D9A441'];
+  var cols = ['#5B82CC', '#2B4C8C', '#B9C9E8', '#DDE6F7', '#D9A441'];
   function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   function petal(x, y, burstMode) {
     var s = 7 + Math.random() * 9;
