@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-Rt7E0EnnGEwCkHaSIKaiG6ovSqjNjez71bVWdsf/WeU='; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-cQsJpLdZQZwmtnvWniQGvkBFes711wfxSDU+MjRQQ+Q='; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 
@@ -413,6 +413,7 @@
 <div class="stage" id="stage" aria-hidden="true">
   <div class="glow"></div>
   <div class="slides"><div style="--n:1;background-image:url(bg/1.jpg)"></div><div style="--n:2;background-image:url(bg/2.jpg)"></div><div style="--n:3;background-image:url(bg/3.jpg)"></div><div style="--n:4;background-image:url(bg/4.jpg)"></div><div style="--n:5;background-image:url(bg/5.jpg)"></div><div style="--n:6;background-image:url(bg/6.jpg)"></div><div style="--n:7;background-image:url(bg/7.jpg)"></div></div>
+  <video id="bgv" src="background.mp4" poster="poster.jpg" muted loop playsinline preload="auto" disablepictureinpicture></video>
 </div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <audio id="music" src="music.mp3?v=4" loop preload="auto"></audio>
@@ -607,7 +608,11 @@
     if (el.nextElementSibling && el.nextElementSibling.classList.contains('amp')) i += 1;
   });
 
-  function playVid() {}
+  var bgv = document.getElementById('bgv'), stageEl = document.getElementById('stage');
+  bgv.muted = true; bgv.defaultMuted = true; bgv.volume = 0;
+  bgv.addEventListener('playing', function () { stageEl.classList.add('has-video'); });
+  function playVid() { var p = bgv.play(); if (p && p.catch) p.catch(function () {}); }
+  playVid();
 
   /* gate */
   var gate = document.getElementById('gate'), seal = document.getElementById('seal');
@@ -615,7 +620,7 @@
   function openGate() {
     if (opened) return; opened = true;
     gate.classList.add('open'); doc.classList.add('opened');
-    startSong();
+    startSong(); playVid();
     setTimeout(playVid, 1500); burst(innerWidth / 2, innerHeight / 2, 70);
     setTimeout(function () { gate.hidden = true; }, 2300);
     setTimeout(showPhoto, 1500);
