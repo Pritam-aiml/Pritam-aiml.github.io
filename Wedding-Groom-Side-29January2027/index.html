@@ -374,7 +374,7 @@
   .det p{padding:.45em 0;border-bottom:1px dashed rgba(227,189,121,.3)}
   .det p:last-child{border-bottom:0}
   .det b{font-weight:400;color:#FFE6AE}
-  .buddha{display:block;width:clamp(210px,62vw,300px);height:auto;margin:1.6em auto .8em;filter:drop-shadow(0 4px 14px rgba(0,0,0,.55)) drop-shadow(0 0 18px rgba(245,212,138,.25))}
+  .buddha{display:block;width:clamp(140px,40vw,190px);height:auto;margin:1.6em auto .8em;color:#F5D48A;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
   .invoke{margin:1.8em 0 .2em;letter-spacing:.06em}
   .body-text{text-align:left;text-indent:1.6em;margin-top:.5em}
   .signoff{margin-top:1.4em;text-align:right}
@@ -458,7 +458,54 @@
 
   <section class="panel letter" data-reveal aria-label="আমন্ত্রণ পত্র">
     <h2 class="ltitle">আমন্ত্রণ পত্র</h2>
-    <img class="buddha" src="buddha.png" width="500" height="536" alt="" aria-hidden="true">
+    <svg class="buddha" viewBox="0 140 570 670" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <!-- halo -->
+  <circle cx="278" cy="320" r="150" stroke-width="2" opacity=".5"/>
+  <circle cx="278" cy="320" r="165" stroke-width="1.2" opacity=".35" stroke-dasharray="2 9"/>
+  <!-- ushnisha & curls -->
+  <path d="M232 255 Q232 205 277 198 Q322 205 322 255" stroke-width="6"/>
+  <path d="M244 232 q10-12 20 0 q10-12 20 0 q10-12 20 0 M238 250 q10-12 20 0 q10-12 20 0 q10-12 20 0 q8-10 12 0" stroke-width="3.4"/>
+  <path d="M277 198 q-4-12 0-18" stroke-width="4"/>
+  <path d="M214 300 Q208 262 232 252 Q277 238 322 252 Q346 262 340 300" stroke-width="5.5"/>
+  <path d="M226 270 q9-12 18 0 q9-12 18 0 q9-12 18 0 q9-12 18 0 q9-12 18 0 q9-12 18 0 M218 288 q9-12 18 0 M322 288 q9-12 18 0" stroke-width="3.4"/>
+  <path d="M236 244 Q277 232 320 244" stroke-width="3" opacity=".8"/>
+  <!-- face -->
+  <path d="M232 296 Q228 350 250 388 Q277 412 306 388 Q328 350 322 296" stroke-width="6"/>
+  <path d="M232 318 Q214 322 206 316 Q206 360 224 392 Q234 380 236 360" stroke-width="5"/>
+  <path d="M322 318 Q342 322 350 316 Q350 360 332 392 Q322 380 320 360" stroke-width="5"/>
+  <path d="M243 320 Q256 330 270 320 M290 320 Q304 330 316 320" stroke-width="4.2"/>
+  <path d="M240 308 Q256 300 272 306 M288 306 Q304 300 320 308" stroke-width="3"/>
+  <path d="M279 326 Q275 346 272 356 Q280 360 288 356" stroke-width="3"/>
+  <path d="M264 378 Q279 386 296 378" stroke-width="4"/>
+  <circle cx="280" cy="296" r="3" stroke-width="3"/>
+  <!-- neck & shoulders -->
+  <path d="M255 402 L252 436 M305 402 L308 436" stroke-width="5"/>
+  <path d="M252 436 Q200 440 152 456 M308 436 Q360 438 412 450" stroke-width="5.5"/>
+  <!-- raised hand (abhaya) -->
+  <path d="M152 456 Q128 500 120 552" stroke-width="5"/>
+  <path d="M112 482 Q104 470 112 462 Q122 458 126 470 L130 496 M128 470 Q130 450 142 452 Q152 456 150 474 L148 494 M152 474 Q156 458 168 462 Q176 468 170 488 L166 506 M172 494 Q184 490 188 500 Q188 520 176 530 L168 540" stroke-width="4"/>
+  <path d="M112 482 Q108 520 122 556 Q150 590 178 574 Q192 548 186 520" stroke-width="4.5"/>
+  <path d="M118 574 Q108 620 112 668 M180 578 Q176 628 168 668" stroke-width="5"/>
+  <path d="M112 668 Q140 676 168 668" stroke-width="3" opacity=".7"/>
+  <!-- right arm & robe -->
+  <path d="M412 450 Q452 520 452 610 Q454 660 470 700" stroke-width="5.5"/>
+  <path d="M186 590 Q215 640 218 690 M412 470 Q392 520 372 560" stroke-width="3" opacity=".7"/>
+  <!-- gold sash -->
+  <path d="M338 428 L186 580 L190 598 L336 456Z" fill="currentColor" fill-opacity=".5" stroke-width="4"/>
+  <path d="M338 428 Q356 430 366 440 Q366 560 346 652 L316 650 Q338 560 338 456Z" fill="currentColor" fill-opacity=".5" stroke-width="4"/>
+  <path d="M340 650 L430 690 L420 698 L342 664" fill="currentColor" fill-opacity=".5" stroke-width="3.5"/>
+  <!-- left hand in lap with lotus -->
+  <path d="M212 676 Q250 650 318 654 Q336 664 326 684 Q280 698 224 692 Q206 688 212 676Z" stroke-width="4.5"/>
+  <path d="M236 668 q14-8 30-4 M300 664 q8 6 10 16" stroke-width="2.6"/>
+  <path d="M268 664 Q262 720 268 770" stroke-width="3.4"/>
+  <path d="M244 654 Q250 636 262 632 Q276 636 280 650 Q262 664 244 654Z" fill="currentColor" fill-opacity=".35" stroke-width="3"/>
+  <!-- crossed legs -->
+  <path d="M6 738 Q60 704 130 690 Q200 700 290 704 Q380 700 450 692 Q520 704 564 738" stroke-width="6"/>
+  <path d="M6 738 Q40 770 120 774 Q290 786 450 774 Q530 770 564 738" stroke-width="5.5"/>
+  <path d="M60 742 Q130 724 214 728 M360 728 Q450 724 520 742" stroke-width="3" opacity=".7"/>
+  <!-- lotus seat -->
+  <path d="M228 790 Q240 764 262 772 Q272 760 286 772 Q310 764 322 790 Q276 800 228 790Z" fill="currentColor" fill-opacity=".35" stroke-width="3"/>
+</svg>
     <p style="text-align:left">সবিনয় নিবেদন,</p>
     <p style="text-align:left;padding-left:1.6em">মহাশয় / মহাশয়া</p>
     <p class="body-text">চলমান জীবনের স্বাভাবিক ছন্দকে মান্যতা দিতে আগামী ১৪ মাঘ ১৪৩৩ (২৯ জানুয়ারি ২০২৭ খ্রিষ্টাব্দ) শুক্রবার শুভ সন্ধ্যায় মঙ্গলশঙ্খ, উলুধ্বনি আর মাঙ্গলিক সানাইয়ের সুমধুর সুরে সুর মিলিয়ে বৌদ্ধিক আচার অনুষ্ঠানের মধ্য দিয়ে আমাদের একমাত্র পুত্র কল্যানীয় ‘প্রিতম’এর সহিত গড়িয়া স্টেশন রোড, পশ্চিম বালিয়া, বড় বটতলা, কলকাতা -৭০০০৮৪ নিবাসী শ্রীমতী অনিতা মণ্ডল মহাশয়া ও শ্রী গৌর মণ্ডল মহাশয়ের কনিষ্ঠা কন্যা কল্যানীয়া ‘সুমনা’র শুভ বিবাহ অনুষ্ঠান অনুষ্ঠিত হইবে।</p>
