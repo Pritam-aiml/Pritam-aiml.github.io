@@ -363,6 +363,8 @@
   .day .tag{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;z-index:2;font-style:normal;font-family:var(--font-label);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;text-align:center;line-height:1.25;color:#FFE6AE;text-shadow:0 1px 4px rgba(0,0,0,.8)}
   .day .tag small{display:block;font-size:.95em;letter-spacing:.06em;opacity:.9}
   .cal{padding-bottom:2.4em}
+  .pin{font-size:.8em;margin-right:.1em;filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+  .sub{display:block;font-family:var(--font-label);font-size:.62rem!important;letter-spacing:.18em;text-transform:uppercase;font-style:normal!important;font-weight:400;opacity:.85;color:#FFE6AE!important;margin-top:.5em;line-height:1.5}
   .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em 1.6em;margin:1.2em 0 0;font-size:.95rem}
   .legend span{display:inline-block}
   @keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
@@ -462,7 +464,7 @@
       <strong>31 January 2027</strong>
       <span class="bn">রবিবার, ৩১ জানুয়ারি ২০২৭, সন্ধ্যা ৭টা</span>
     </div>
-    <p class="where-line rise" style="--d:2.9">Megher Palak<span class="bn">মেঘের পালক</span></p>
+    <p class="where-line rise" style="--d:2.9"><span class="pin" aria-hidden="true">📍</span> Megher Palak<span class="bn">মেঘের পালক</span><span class="sub">Our home &amp; garden, Harinavi</span></p>
     <div class="scroll rise" style="--d:3.4" aria-hidden="true"><span>Scroll</span><span class="line"></span></div>
   </section>
 
@@ -558,7 +560,7 @@
 
   <section class="panel venue" data-reveal>
     <p class="label">Where we will be<span class="bn">অনুষ্ঠানস্থল</span></p>
-    <h2>Megher Palak<span class="bn">মেঘের পালক</span></h2>
+    <h2><span class="pin" aria-hidden="true">📍</span> Megher Palak<span class="bn">মেঘের পালক</span><span class="sub">Our home &amp; garden, Harinavi · আমাদের বাড়ি ও বাগান, হরিণাভি</span></h2>
     <svg class="flourish" viewBox="0 0 150 16" aria-hidden="true">
       <path class="draw" pathLength="1" d="M2 8h56M92 8h56" fill="none" stroke-width="1"/>
       <path d="M75 1.5 79 8 75 14.5 71 8Z" fill="currentColor" stroke="none"/>
