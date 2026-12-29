@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-cIjOGtYzuFulFNgR4bSKcy4s5EJY1AjgB7Z0Tfc5KUM='; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; script-src 'sha256-cppTB5BPQ+fmV9qcZBKjyfUhOkSpY0Gosg9LYYAqAEg='; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 
@@ -705,7 +705,7 @@
       }, ms);
     });
   }
-  song.addEventListener('pause', function () { if (opened && !muted && !usingWA && !song.ended) setTimeout(function () { if (!muted && !usingWA && song.paused) switchToWA(); }, 250); });
+  song.addEventListener('pause', function () { if (opened && !muted && !usingWA && !song.ended && !tabHidden) setTimeout(function () { if (!muted && !usingWA && !tabHidden && song.paused) switchToWA(); }, 250); });
   ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
     document.addEventListener(ev, function () { if (!opened || muted) return; if (usingWA) resume(); else if (song.paused) resume(); }, { passive: true });
   });
@@ -719,6 +719,23 @@
     if (usingWA) { if (wgain) wgain.gain.value = muted ? 0 : .9; if (!muted) resume(); }
     else if (muted) song.pause(); else { song.volume = .9; resume(); }
   });
+
+  /* pause the music when the tab is hidden or the phone screen is locked, resume when visible */
+  var tabHidden = false;
+  function onHide() {
+    if (tabHidden) return; tabHidden = true;
+    try { if (usingWA) { if (ac && ac.state === 'running' && ac.suspend) ac.suspend(); } else if (!song.paused) song.pause(); } catch (e) {}
+    try { if (window.bgv) bgv.pause(); } catch (e) {}
+  }
+  function onShow() {
+    if (!tabHidden) return; tabHidden = false;
+    try { if (typeof bgv !== 'undefined' && opened) { var q = bgv.play(); if (q && q.catch) q.catch(function () {}); } } catch (e) {}
+    if (opened && !muted) setTimeout(function () { if (!tabHidden) resume(); }, 120);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) onHide(); else onShow(); });
+  window.addEventListener('pagehide', onHide);
+  window.addEventListener('pageshow', function () { if (!document.hidden) onShow(); });
+  window.addEventListener('blur', function () { if (document.hidden) onHide(); });
 
   /* open the page with ?debug to see what the audio is doing on your phone */
   if (/debug/.test(location.search)) {
